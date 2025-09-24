@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الإخلاءات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .share-section input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .share-section button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .share-section button:hover {
+            background-color: #2980b9;
+        }
+
+        .filters {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filters label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .filters select, .filters input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .filters button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filters button:hover {
+            background-color: #2980b9;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon input {
+            padding-right: 40px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: var(--gray);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .btn-success {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+
+        .debit-items-container {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+        }
+
+        .debit-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .debit-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .debit-item input {
+            flex: 1;
+        }
+
+        .debit-item select {
+            width: 150px;
+        }
+
+        .debit-total {
+            font-weight: bold;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+            text-align: left;
+        }
+
+        /* أنماط جديدة لواجهة إضافة البنود */
+        .debit-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .debit-modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .debit-modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .debit-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+        }
+
+        .debit-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .debit-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .debit-list-item-info {
+            flex: 1;
+        }
+
+        .debit-list-item-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        td {
+            padding: 12px 15px;
+            text-align: right;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .edit-btn {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status.paid {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--secondary);
+        }
+
+        .status.pending {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .pagination-info {
+            color: var(--gray);
+        }
+
+        .pagination-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .pagination-controls button {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pagination-controls button:hover {
+            background: #f5f5f5;
+        }
+
+        .pagination-controls button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            th, td {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filters > div {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .debit-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .debit-item select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> إدارة الإخلاءات</h1>
+            <div class="user-info">
+                <span>مسؤول النظام</span>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- قسم مشاركة الرابط -->
+        <div class="share-section">
+            <input type="text" id="share-link" value="https://example.com/evacuation-system" readonly>
+            <button id="copy-link"><i class="fas fa-copy"></i> نسخ الرابط</button>
+            <button id="share-whatsapp"><i class="fab fa-whatsapp"></i> مشاركة عبر واتساب</button>
+        </div>
+
+        <div class="form-container">
+            <div class="form-title">إضافة إخلاء جديد</div>
+            <form id="evacuation-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evacuation-period">فترة الإخلاء</label>
+                        <select id="evacuation-period" class="form-control" required>
+                            <option value="">اختر الشهر</option>
+                            <option value="يناير">يناير</option>
+                            <option value="فبراير">فبراير</option>
+                            <option value="مارس">مارس</option>
+                            <option value="أبريل">أبريل</option>
+                            <option value="مايو">مايو</option>
+                            <option value="يونيو">يونيو</option>
+                            <option value="يوليو">يوليو</option>
+                            <option value="أغسطس">أغسطس</option>
+                            <option value="سبتمبر">سبتمبر</option>
+                            <option value="أكتوبر" selected>أكتوبر</option>
+                            <option value="نوفمبر">نوفمبر</option>
+                            <option value="ديسمبر">ديسمبر</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="total-amount">إجمالي المبلغ</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="total-amount" class="form-control" placeholder="مثال: 1,000,000" required>
+                            <button type="button" class="toggle-password" id="toggle-total-amount">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="evacuating-party">اسم الجهة المخلية</label>
+                        <select id="evacuating-party" class="form-control" required>
+                            <option value="">اختر الجهة</option>
+                            <option value="شركة الروضة">شركة الروضة</option>
+                            <option value="المركز الرئيسي">المركز الرئيسي</option>
+                            <option value="فرع الحصية">فرع الحصية</option>
+                            <option value="فرع مدينج">فرع مدينج</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evacuation-date">تاريخ الإخلاء</label>
+                        <input type="datetime-local" id="evacuation-date" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>مدين</label>
+                        <div class="debit-items-container">
+                            <div id="debit-items-list" class="debit-list">
+                                <!-- سيتم عرض البنود المضافة هنا -->
+                            </div>
+                            <button type="button" id="open-debit-modal" class="btn btn-sm btn-success">
+                                <i class="fas fa-plus"></i> إضافة بند مدين
+                            </button>
+                            <div class="debit-total">المجموع: <span id="debit-total-amount">0</span> ريال</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="credit">دائن</label>
+                        <input type="text" id="credit" class="form-control" placeholder="سيتم حسابه تلقائياً" readonly>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="statement">البيان</label>
+                    <textarea id="statement" class="form-control" placeholder="سيتم تعبئته تلقائياً" readonly></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ الإخلاء</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- نافذة إضافة بنود المدين -->
+        <div id="debit-modal" class="debit-modal">
+            <div class="debit-modal-content">
+                <div class="debit-modal-title">إضافة بند مدين</div>
+                <div class="form-group">
+                    <label for="debit-type">نوع البند</label>
+                    <select id="debit-type" class="form-control">
+                        <option value="كهرباء">كهرباء</option>
+                        <option value="مواصلات">مواصلات</option>
+                        <option value="مصاريف أخرى">مصاريف أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="debit-amount">المبلغ</label>
+                    <input type="text" id="debit-amount" class="form-control" placeholder="أدخل المبلغ">
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="close-debit-modal" class="btn btn-secondary">إلغاء</button>
+                    <button type="button" id="add-debit-item" class="btn btn-primary">إضافة</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div>
+                <label for="branch">الفرع:</label>
+                <select id="branch">
+                    <option value="all">جميع الفروع</option>
+                    <option value="1">فرع الحصية</option>
+                    <option value="2">فرع مدينج</option>
+                </select>
+            </div>
+            
+            <div>
+                <label for="date-from">من تاريخ:</label>
+                <input type="date" id="date-from">
+            </div>
+            
+            <div>
+                <label for="date-to">إلى تاريخ:</label>
+                <input type="date" id="date-to">
+            </div>
+            
+            <div>
+                <label for="search">بحث:</label>
+                <input type="text" id="search" placeholder="ابحث...">
+            </div>
+            
+            <button><i class="fas fa-filter"></i> تطبيق التصفية</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>م</th>
+                        <th>فترة الإخلاء</th>
+                        <th>إجمالي المبلغ</th>
+                        <th>الجهة المخلية</th>
+                        <th>تاريخ الإخلاء</th>
+                        <th>مدين</th>
+                        <th>دائن</th>
+                        <th>البيان</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="evacuation-table-body">
+                    <tr>
+                        <td>1</td>
+                        <td>أكتوبر</td>
+                        <td>1,000,000 ريال</td>
+                        <td>شركة الروضة</td>
+                        <td>2025-10-15 10:30</td>
+                        <td>كهرباء: 500,000<br>مواصلات: 500,000</td>
+                        <td>1,000,000</td>
+                        <td>تقيد 1,000,000 إلى حساب شركة الروضة</td>
+                        <td class="actions">
+                            <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete-btn"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>سبتمبر</td>
+                        <td>101,232 ريال</td>
+                        <td>المركز الرئيسي</td>
+                        <td>2025-09-20 14:15</td>
+                        <td>كهرباء: 50,616<br>مواصلات: 50,616</td>
+                        <td>101,232</td>
+                        <td>تقيد 101,232 إلى حساب المركز الرئيسي</td>
+                        <td class="actions">
+                            <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete-btn"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <div class="pagination-info">عرض 1 إلى 2 من 2 نتائج</div>
+            <div class="pagination-controls">
+                <button id="prev-btn"><i class="fas fa-chevron-right"></i> السابق</button>
+                <button class="page-btn active" data-page="1">1</button>
+                <button class="page-btn" data-page="2">2</button>
+                <button class="page-btn" data-page="3">3</button>
+                <button id="next-btn">التالي <i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    
+    <script>
+        // إضافة تفاعلية للواجهة
+        document.addEventListener('DOMContentLoaded', function() {
+            // مصفوفة لتخزين بنود المدين
+            let debitItems = [];
+            
+            // عناصر الواجهة
+            const debitModal = document.getElementById('debit-modal');
+            const openDebitModalBtn = document.getElementById('open-debit-modal');
+            const closeDebitModalBtn = document.getElementById('close-debit-modal');
+            const addDebitItemBtn = document.getElementById('add-debit-item');
+            const debitItemsList = document.getElementById('debit-items-list');
+            const toggleTotalAmountBtn = document.getElementById('toggle-total-amount');
+            const totalAmountInput = document.getElementById('total-amount');
+            const copyLinkBtn = document.getElementById('copy-link');
+            const shareLinkInput = document.getElementById('share-link');
+            const shareWhatsappBtn = document.getElementById('share-whatsapp');
+            
+            // وظيفة إظهار/إخفاء إجمالي المبلغ
+            let isTotalAmountVisible = true;
+            toggleTotalAmountBtn.addEventListener('click', function() {
+                isTotalAmountVisible = !isTotalAmountVisible;
+                if (isTotalAmountVisible) {
+                    totalAmountInput.type = 'text';
+                    toggleTotalAmountBtn.innerHTML = '<i class="fas fa-eye"></i>';
+                } else {
+                    totalAmountInput.type = 'password';
+                    toggleTotalAmountBtn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                }
+            });
+            
+            // وظيفة نسخ الرابط
+            copyLinkBtn.addEventListener('click', function() {
+                shareLinkInput.select();
+                document.execCommand('copy');
+                alert('تم نسخ الرابط بنجاح!');
+            });
+            
+            // وظيفة مشاركة الرابط عبر واتساب
+            shareWhatsappBtn.addEventListener('click', function() {
+                const text = 'تفضل بمشاهدة نظام إدارة الإخلاءات: ';
+                const url = encodeURIComponent(shareLinkInput.value);
+                const whatsappUrl = https://wa.me/?text=${text}${url};
+                window.open(whatsappUrl, '_blank');
+            });
+            
+            // فتح نافذة إضافة البند
+            openDebitModalBtn.addEventListener('click', function() {
+                debitModal.style.display = 'flex';
+            });
+            
+            // إغلاق نافذة إضافة البند
+            closeDebitModalBtn.addEventListener('click', function() {
+                debitModal.style.display = 'none';
+                // إعادة تعيين الحقول
+                document.getElementById('debit-type').value = 'كهرباء';
+                document.getElementById('debit-amount').value = '';
+            });
+            
+            // إغلاق النافذة عند النقر خارجها
+            window.addEventListener('click', function(event) {
+                if (event.target === debitModal) {
+                    debitModal.style.display = 'none';
+                    // إعادة تعيين الحقول
+                    document.getElementById('debit-type').value = 'كهرباء';
+                    document.getElementById('debit-amount').value = '';
+                }
+            });
+            
+            // إضافة بند مدين جديد
+            addDebitItemBtn.addEventListener('click', function() {
+                const type = document.getElementById('debit-type').value;
+                const amount = document.getElementById('debit-amount').value;
+                
+                if (!amount) {
+                    alert('يرجى إدخال المبلغ');
+                    return;
+                }
+                
+                // إضافة البند إلى المصفوفة
+                debitItems.push({
+                    type: type,
+                    amount: amount
+                });
+                
+                // تحديث القائمة المعروضة
+                updateDebitItemsList();
+                
+                // إغلاق النافذة وإعادة تعيين الحقول
+                debitModal.style.display = 'none';
+                document.getElementById('debit-type').value = 'كهرباء';
+                document.getElementById('debit-amount').value = '';
+            });
+            
+            // دالة لتحديث قائمة بنود المدين المعروضة
+            function updateDebitItemsList() {
+                debitItemsList.innerHTML = '';
+                
+                if (debitItems.length === 0) {
+                    debitItemsList.innerHTML = '<p style="text-align: center; color: #999;">لا توجد بنود مضافة</p>';
+                } else {
+                    debitItems.forEach((item, index) => {
+                        const listItem = document.createElement('div');
+                        listItem.className = 'debit-list-item';
+                        listItem.innerHTML = `
+                            <div class="debit-list-item-info">
+                                <strong>${item.type}</strong>: ${formatNumber(item.amount)} ريال
+                            </div>
+                            <div class="debit-list-item-actions">
+                                <button class="btn btn-sm btn-danger remove-debit-list-item" data-index="${index}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                        debitItemsList.appendChild(listItem);
+                    });
+                }
+                
+                // تحديث المجموع
+                updateDebitTotal();
+            }
+            
+            // إضافة حدث لحذف البنود من القائمة
+            debitItemsList.addEventListener('click', function(e) {
+                if (e.target.closest('.remove-debit-list-item')) {
+                    const index = parseInt(e.target.closest('.remove-debit-list-item').getAttribute('data-index'));
+                    debitItems.splice(index, 1);
+                    updateDebitItemsList();
+                }
+            });
+            
+            // إضافة تأثيرات لصفوف الجدول
+            const tableRows = document.querySelectorAll('tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('click', function(e) {
+                    if (!e.target.closest('.actions')) {
+                        // إزالة التحديد من جميع الصفوف
+                        tableRows.forEach(r => r.style.backgroundColor = '');
+                        // تحديد الصف المختار
+                        this.style.backgroundColor = '#f0f7ff';
+                    }
+                });
+            });
+            
+            // تفعيل أزرار التصفية
+            const filterButton = document.querySelector('.filters button');
+            filterButton.addEventListener('click', function() {
+                alert('تم تطبيق التصفية بنجاح!');
+            });
+            
+            // دالة لتحديث إجمالي المدين
+            function updateDebitTotal() {
+                let total = 0;
+                debitItems.forEach(item => {
+                    const value = parseFloat(item.amount.replace(/,/g, '')) || 0;
+                    total += value;
+                });
+                
+                document.getElementById('debit-total-amount').textContent = formatNumber(total);
+                
+                // تحديث إجمالي المبلغ إذا كان فارغًا
+                if (!totalAmountInput.value || totalAmountInput.value === '0') {
+                    totalAmountInput.value = formatNumber(total);
+                }
+            }
+            
+            // تحديث إجمالي المبلغ عند تغييره يدويًا
+            totalAmountInput.addEventListener('input', function() {
+                updateCreditAndStatement();
+            });
+            
+            // دالة لتحديث الدائن والبيان
+            function updateCreditAndStatement() {
+                const totalAmount = parseFloat(totalAmountInput.value.replace(/,/g, '')) || 0;
+                const party = document.getElementById('evacuating-party').value;
+                
+                document.getElementById('credit').value = formatNumber(totalAmount);
+                
+                if (party) {
+                    document.getElementById('statement').value = تقيد ${formatNumber(totalAmount)} إلى حساب ${party};
+                }
+            }
+            
+            // تحديث البيان عند تغيير الجهة المخلية
+            document.getElementById('evacuating-party').addEventListener('change', function() {
+                updateCreditAndStatement();
+            });
+            
+            // إضافة وظيفة لحفظ النموذج
+            const form = document.getElementById('evacuation-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // جمع البيانات من النموذج
+                const period = document.getElementById('evacuation-period').value;
+                const amount = totalAmountInput.value;
+                const party = document.getElementById('evacuating-party').value;
+                const date = document.getElementById('evacuation-date').value;
+                const credit = document.getElementById('credit').value;
+                const statement = document.getElementById('statement').value;
+                
+                // جمع بنود المدين من المصفوفة
+                let debitText = '';
+                if (debitItems.length > 0) {
+                    debitText = debitItems.map(item => ${item.type}: ${item.amount}).join('<br>');
+                } else {
+                    debitText = 'لا توجد بنود';
+                }
+                
+                // إضافة صف جديد إلى الجدول
+                const tableBody = document.getElementById('evacuation-table-body');
+                const newRow = document.createElement('tr');
+                const rowNumber = tableBody.children.length + 1;
+                
+                newRow.innerHTML = `
+                    <td>${rowNumber}</td>
+                    <td>${period}</td>
+                    <td>${amount} ريال</td>
+                    <td>${party}</td>
+                    <td>${formatDateForDisplay(date)}</td>
+                    <td>${debitText}</td>
+                    <td>${credit}</td>
+                    <td>${statement}</td>
+                    <td class="actions">
+                        <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete-btn"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(newRow);
+                
+                // إعادة تعيين النموذج
+                form.reset();
+                
+                // إعادة تعيين بنود المدين
+                debitItems = [];
+                updateDebitItemsList();
+                
+                // إعادة تعيين زر إظهار/إخفاء المبلغ
+                isTotalAmountVisible = true;
+                totalAmountInput.type = 'text';
+                toggleTotalAmountBtn.innerHTML = '<i class="fas fa-eye"></i>';
+                
+                // إضافة حدث النقر للصف الجديد
+                newRow.addEventListener('click', function(e) {
+                    if (!e.target.closest('.actions')) {
+                        tableRows.forEach(r => r.style.backgroundColor = '');
+                        this.style.backgroundColor = '#f0f7ff';
+                    }
+                });
+                
+                // إضافة أحداث للأزرار الجديدة
+                newRow.querySelector('.edit-btn').addEventListener('click', function() {
+                    editRow(newRow);
+                });
+                
+                newRow.querySelector('.delete-btn').addEventListener('click', function() {
+                    if (confirm('هل أنت متأكد من حذف هذا الإخلاء؟')) {
+                        newRow.remove();
+                        // تحديث أرقام الصفوف
+                        updateRowNumbers();
+                    }
+                });
+                
+                alert('تم إضافة الإخلاء بنجاح!');
+            });
+            
+            // دالة لتعديل الصف
+            function editRow(row) {
+                // جمع البيانات من الصف
+                const period = row.cells[1].textContent;
+                const amount = row.cells[2].textContent.replace(' ريال', '');
+                const party = row.cells[3].textContent;
+                const date = row.cells[4].textContent;
+                const credit = row.cells[6].textContent;
+                const statement = row.cells[7].textContent;
+                
+                // تعبئة النموذج بالبيانات
+                document.getElementById('evacuation-period').value = period;
+                totalAmountInput.value = amount;
+                document.getElementById('evacuating-party').value = party;
+                document.getElementById('evacuation-date').value = formatDateForInput(date);
+                document.getElementById('credit').value = credit;
+                document.getElementById('statement').value = statement;
+                
+                // تحليل بنود المدين
+                const debitText = row.cells[5].innerHTML;
+                if (debitText !== 'لا توجد بنود') {
+                    debitItems = [];
+                    const debitLines = debitText.split('<br>');
+                    debitLines.forEach(line => {
+                        const parts = line.split(': ');
+                        if (parts.length === 2) {
+                            debitItems.push({
+                                type: parts[0],
+                                amount: parts[1].replace(' ريال', '')
+                            });
+                        }
+                    });
+                    updateDebitItemsList();
+                }
+                
+                // حذف الصف من الجدول
+                row.remove();
+                updateRowNumbers();
+                
+                // تمرير التركيز إلى بداية النموذج
+                document.getElementById('evacuation-period').focus();
+            }
+            
+            // إضافة أحداث لأزرار التحرير والحذف الموجودة
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    editRow(row);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    
+                    if (confirm('هل أنت متأكد من حذف هذا الإخلاء؟')) {
+                        row.remove();
+                        // تحديث أرقام الصفوف
+                        updateRowNumbers();
+                    }
+                });
+            });
+            
+            // دالة لتحديث أرقام الصفوف
+            function updateRowNumbers() {
+                const rows = document.querySelectorAll('#evacuation-table-body tr');
+                rows.forEach((row, index) => {
+                    row.cells[0].textContent = index + 1;
+                });
+            }
+            
+            // دالة لتنسيق الأرقام بفواصل
+            function formatNumber(num) {
+                if (!num) return '0';
+                // إزالة أي فواصل موجودة
+                num = num.toString().replace(/,/g, '');
+                // إضافة فواصل كل 3 أرقام
+                return num.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            }
+            
+            // دالة لتنسيق التاريخ للعرض
+            function formatDateForDisplay(dateTimeString) {
+                if (!dateTimeString) return '';
+                const date = new Date(dateTimeString);
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                return ${year}-${month}-${day} ${hours}:${minutes};
+            }
+            
+            // دالة لتنسيق التاريخ للإدخال
+            function formatDateForInput(dateTimeString) {
+                if (!dateTimeString) return '';
+                const date = new Date(dateTimeString);
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                return ${year}-${month}-${day}T${hours}:${minutes};
+            }
+            
+            // تفعيل أزرار الترقيم
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const pageBtns = document.querySelectorAll('.page-btn');
+            let currentPage = 1;
+            
+            prevBtn.addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    updatePagination();
+                }
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                if (currentPage < 3) {
+                    currentPage++;
+                    updatePagination();
+                }
+            });
+            
+            pageBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentPage = parseInt(this.getAttribute('data-page'));
+                    updatePagination();
+                });
+            });
+            
+            function updatePagination() {
+                // تحديث النشاط على أزرار الصفحات
+                pageBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (parseInt(btn.getAttribute('data-page')) === currentPage) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // تحديث معلومات الترقيم
+                const totalItems = document.querySelectorAll('#evacuation-table-body tr').length;
+                const itemsPerPage = 5;
+                const startItem = (currentPage - 1) * itemsPerPage + 1;
+                const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+                
+                document.querySelector('.pagination-info').textContent = 
+                    عرض ${startItem} إلى ${endItem} من ${totalItems} نتائج;
+                /
+                // إخفاء/إظهار الصفوف بناءً على الصفحة الحالية
+                const rows = document.querySelectorAll('#evacuation-table-body tr');
+                rows.forEach((row, index) => {
+                    if (index >= (currentPage - 1) * itemsPerPage && index < currentPage * itemsPerPage) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+            
+            // تهيئة الترقيم عند تحميل الصفحة
+            updatePagination();
+            
+            // تهيئة قائمة بنود المدين
+            updateDebitItemsList();
+        });
+    </script>
+</body>
+</html>
